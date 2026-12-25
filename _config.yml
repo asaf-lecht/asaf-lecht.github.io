@@ -36,4 +36,4 @@ kit_form: "10382131"
 telegram: ""
 
 # Logo on every page and in the browser tab, for example /assets/img/logo.svg with logo.png beside it. Empty = none.
-logo:
+logo: /assets/img/logo.svg
