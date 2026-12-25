@@ -72,6 +72,8 @@
     .nets .ln { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .join { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2rem; }
     .join input { flex: 1 1 12rem; min-width: 0; font: inherit; font-size: 1.1rem; padding: .5rem .9rem; border: 1px solid var(--soft); border-radius: 2rem; background: none; color: var(--ink); }
+    .join [hidden] { display: none; }
+    .join .said { flex-basis: 100%; margin: 0; }
     .join button { font: 600 1rem/1 "Assistant", Arial, sans-serif; padding: .8rem 1.2rem; border: 0; border-radius: 2rem; background: var(--btn); color: var(--btn-ink); cursor: pointer; }
     .by a { color: inherit; }
     .bottom a + a { margin-inline-start: 1.25rem; }
@@ -127,5 +129,21 @@
     </article>
   </main>
   <footer class="wrap bottom"><a href="{{ '/' | relative_url }}">כל הטורים</a> <a href="{{ '/asaf-lecht/' | relative_url }}">מי אני</a></footer>
+  {% if site.kit_form %}<script>
+    // Signs up without leaving the page, so the answer is in Hebrew. If Kit wants a human check, the plain form is sent instead.
+    document.querySelectorAll('.join').forEach(function (f) {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var b = f.querySelector('button'), m = f.querySelector('.said') || f.appendChild(Object.assign(document.createElement('p'), { className: 'said' }));
+        m.setAttribute('role', 'status'); m.textContent = ''; b.disabled = true; b.textContent = 'רגע…';
+        fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).then(function (d) {
+          b.disabled = false; b.textContent = 'הרשמה';
+          if (d.status === 'success') { f.querySelector('input').hidden = b.hidden = true; m.textContent = 'כמעט סיימנו. שלחתי לך מייל, צריך ללחוץ בו על כפתור האישור. אם הוא לא הגיע, כדאי להציץ בספאם.'; }
+          else if (d.status === 'failed') m.textContent = 'משהו בכתובת לא תקין. אפשר לבדוק ולנסות שוב?';
+          else f.submit();
+        }).catch(function () { f.submit(); });
+      });
+    });
+  </script>{% endif %}
 </body>
 </html>
