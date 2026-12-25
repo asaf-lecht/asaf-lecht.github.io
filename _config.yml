@@ -18,4 +18,5 @@ defaults:
       layout: "default"
 
 exclude:
+  - scripts
   - README.md
