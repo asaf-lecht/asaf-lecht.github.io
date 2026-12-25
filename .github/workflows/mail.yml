@@ -1,0 +1,23 @@
+name: Mail subscribers
+
+# Mails a new column by itself, once, 15 minutes after it is live.
+on:
+  push:
+    branches: [main]
+    paths: ["_turim/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: mail
+
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pyyaml && python scripts/mail.py
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}

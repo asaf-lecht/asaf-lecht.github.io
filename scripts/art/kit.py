@@ -57,7 +57,7 @@ def gemara(slug, title, inner, arch=RED, paper=PAPER, ink=BROWN):
     return (f'<div style="position:absolute;inset:0;background:{paper};color:{ink}">'
             f'<div style="{box}{wide}top:28px">{text[:900]}</div><div style="{box}{side}right:60px">{text[900:3600]}</div>'
             f'<div style="{box}{side}left:60px">{text[3600:6300]}</div><div style="{box}{wide}top:534px">{text[6300:7600]}</div>'
-            f'<div style="position:absolute;left:360px;width:480px;top:106px;text-align:center;font:900 78px/1 F">{title}</div></div>'
+            f'<div style="position:absolute;left:360px;width:480px;top:106px;text-align:center;font:900 {max(34, min(78, 800 // max(len(title), 1)))}px/1 F">{title}</div></div>'
             + _svg(shape(ARCH, arch) + inner))
 
 

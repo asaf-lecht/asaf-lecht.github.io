@@ -53,6 +53,12 @@
     .act svg { width: 1.5rem; height: 1.5rem; flex: none; }
     .act .ln { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .act .wa { background: #128c4a; border-color: #128c4a; color: #fff; }
+    .join { margin: 0 0 2rem; }
+    .join label { display: block; font-weight: 700; margin: 0 0 .5rem; }
+    .join div { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .join input { flex: 1 1 12rem; min-width: 0; font: inherit; font-size: 1.1rem; padding: .5rem .9rem; border: 1px solid var(--soft); border-radius: 2rem; background: none; color: var(--ink); }
+    .join button { font: 600 1rem/1 "Assistant", Arial, sans-serif; padding: .8rem 1.2rem; border: 0; border-radius: 2rem; background: var(--link); color: var(--bg); cursor: pointer; }
+    .join small { display: block; color: var(--soft); margin-top: .4rem; font-size: .9rem; }
     .bottom { margin-top: 3rem; padding-top: 1.25rem; padding-bottom: 2rem; border-top: 1px solid var(--line); color: var(--soft); }
   </style>
 </head>
@@ -68,6 +74,7 @@
       {% if page.collection == "turim" %}{% assign parts = content | split: "<hr />" %}{% include actions.html %}
       {{ parts[0] }}
       {% include actions.html %}
+      {% include join.html %}
       <script>
         if (navigator.share) document.querySelectorAll('[data-share]').forEach(function (b) {
           b.hidden = false;
