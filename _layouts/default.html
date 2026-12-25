@@ -26,6 +26,10 @@
     h1 { font-size: clamp(2.5rem, 9vw, 3.75rem); font-weight: 800; line-height: 1.1; margin: 2.5rem 0 1rem; }
     .sub { font-size: 1.4rem; line-height: 1.5; color: var(--soft); margin: 0 0 1rem; }
     .by { font-size: 1rem; color: var(--soft); margin: 0 0 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+    .by { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; }
+    .made { display: inline-flex; align-items: center; gap: .3rem; font-size: .85rem; line-height: 1; padding: .3rem .55rem; border: 1px solid var(--line); border-radius: .3rem; margin-inline-start: auto; }
+    .made svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .made .dot { fill: var(--link); stroke: none; }
     p { margin: 0 0 1.25rem; }
     article em { font-style: normal; color: var(--soft); }
     article hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0 1.5rem; }
@@ -36,6 +40,9 @@
     .list li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
     .list a { font-size: 1.6rem; font-weight: 800; line-height: 1.25; }
     .list p { color: var(--soft); margin: .4rem 0 0; }
+    .act { display: flex; flex-wrap: wrap; gap: .6rem; margin: 2rem 0 0; }
+    .act a, .act button { font: 600 1.05rem/1 "Assistant", Arial, sans-serif; padding: .8rem 1.1rem; border-radius: .4rem; border: 1px solid var(--link); color: var(--link); background: none; text-decoration: none; cursor: pointer; }
+    .act .wa { background: var(--link); color: var(--bg); }
     .bottom { margin-top: 3rem; padding-top: 1.25rem; padding-bottom: 2rem; border-top: 1px solid var(--line); color: var(--soft); }
   </style>
 </head>
@@ -45,8 +52,22 @@
     <article>
       <h1>{{ page.title }}</h1>
       {% if page.subtitle %}<p class="sub">{{ page.subtitle }}</p>{% endif %}
-      {% if page.date %}<p class="by">אסף לכט, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d.%-m.%Y" }}</time></p>{% endif %}
-      {{ content }}
+      {% if page.date %}<p class="by"><span>אסף לכט, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d.%-m.%Y" }}</time></span>{% if page.ai == "assisted" %}<span class="made" title="הרעיון, העמדה והעריכה של הכותב. הניסוח נעשה בעזרת בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path class="dot" d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9Z"/></svg>נכתב בעזרת AI</span>{% elsif page.ai == "none" %}<span class="made" title="הטור נכתב כולו בידי אדם, בלי בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path d="M12 20.5h8"/></svg>נכתב בלי AI</span>{% endif %}</p>{% endif %}
+      {% if page.collection == "turim" %}{% assign parts = content | split: "<hr />" %}{% assign link = page.url | absolute_url %}{{ parts[0] }}
+      <div class="act">
+        <a class="wa" href="https://wa.me/?text={{ page.title | append: ', ' | append: page.subtitle | append: ' ' | append: link | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">שתף בוואטסאפ</a>
+        <a href="mailto:asaflecht@gmail.com?subject={{ 'תגובה לטור: ' | append: page.title | url_encode | replace: '+', '%20' }}">הגב במייל</a>
+        <button type="button" hidden data-share>שיתוף אחר</button>
+      </div>
+      <script>
+        (function () {
+          var b = document.querySelector('[data-share]');
+          if (!navigator.share) return;
+          b.hidden = false;
+          b.onclick = function () { navigator.share({ title: {{ page.title | jsonify }}, url: {{ link | jsonify }} }).catch(function () {}); };
+        })();
+      </script>
+      {% if parts.size > 1 %}<hr>{{ parts[1] }}{% endif %}{% else %}{{ content }}{% endif %}
     </article>
   </main>
   <footer class="wrap bottom"><a href="{{ '/' | relative_url }}">כל הטורים</a></footer>
