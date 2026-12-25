@@ -1,0 +1,53 @@
+name: Read aloud (BlueTTS)
+
+# sample: a short clip per voice, saved on the voice-samples branch. Nothing changes on the site.
+# full:   the whole column as assets/audio/SLUG.mp3.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: sample or full
+        type: choice
+        options: [sample, full]
+        default: sample
+      slug:
+        description: Column file name without .md
+        default: mashbio-raev
+      voices:
+        description: One voice for full, several for sample
+        default: david daniel adam jonathan
+
+permissions:
+  contents: write
+
+jobs:
+  speak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODE: ${{ inputs.mode }}
+      SLUG: ${{ inputs.slug }}
+      VOICES: ${{ inputs.voices }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q "blue-onnx==3.1.0" soundfile huggingface_hub pyyaml
+      - run: python scripts/tts.py "$MODE" "$SLUG" $VOICES
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$MODE" = sample ]; then
+            git checkout --orphan voice-samples
+            git rm -rfq --cached .
+            git add -f samples
+            git commit -qm "Voice samples for $SLUG"
+            git push -f origin voice-samples
+          else
+            git add assets/audio
+            git commit -qm "Read aloud: $SLUG" || exit 0
+            git push
+          fi
