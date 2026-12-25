@@ -1,0 +1,21 @@
+title: "אסף לכט | Asaf Lecht"
+description: "טורי דעה על יהדות, חינוך ואקטואליה מאת אסף לכט (Asaf Lecht)"
+url: "https://asaf-lecht.github.io"
+lang: "he"
+author: "אסף לכט"
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+collections:
+  turim:
+    output: true
+    permalink: /:name/
+defaults:
+  - scope:
+      path: ""
+      type: "turim"
+    values:
+      layout: "default"
+
+exclude:
+  - README.md

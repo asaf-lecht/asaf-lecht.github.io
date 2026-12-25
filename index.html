@@ -1,0 +1,13 @@
+---
+layout: default
+lang: he
+title: "טורים"
+seo_title: "אסף לכט | Asaf Lecht, טורים על יהדות, חינוך ואקטואליה"
+permalink: /
+description: "טורי דעה על יהדות, חינוך ואקטואליה מאת אסף לכט (Asaf Lecht)"
+---
+<ul class="list">
+{% assign columns = site.turim | sort: "date" | reverse %}{% for column in columns %}
+  <li><a href="{{ column.url | relative_url }}">{{ column.title }}</a><p>{{ column.subtitle }}</p></li>
+{% endfor %}
+</ul>
