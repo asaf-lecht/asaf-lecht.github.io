@@ -22,4 +22,4 @@ exclude:
   - README.md
 
 # Kit signup form number. Empty = no signup box on the site.
-kit_form: ""
+kit_form: "10382131"
