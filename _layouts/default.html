@@ -40,6 +40,13 @@
     .list li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
     .list a { font-size: 1.6rem; font-weight: 800; line-height: 1.25; }
     .list p { color: var(--soft); margin: .4rem 0 0; }
+    article p img { width: 100%; height: auto; display: block; border-radius: .4rem; margin: .5rem 0 1.75rem; }
+    .listen { margin: 0 0 2rem; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: .5rem; }
+    .listen p { margin: 0 0 .5rem; font-weight: 700; font-size: 1.1rem; line-height: 1.3; }
+    .listen audio { width: 100%; display: block; }
+    .listen .pow { margin: .7rem 0 0; font-weight: 400; font-size: .85rem; color: var(--soft); display: flex; justify-content: space-between; align-items: center; }
+    .listen .pow a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; }
+    article .pow img { width: auto; height: 2rem; margin: 0; border-radius: 0; }
     .act { display: flex; flex-wrap: wrap; gap: .6rem; margin: 2rem 0 0; }
     .act a, .act button { font: 600 1.05rem/1 "Assistant", Arial, sans-serif; padding: .8rem 1.1rem; border-radius: .4rem; border: 1px solid var(--link); color: var(--link); background: none; text-decoration: none; cursor: pointer; }
     .act .wa { background: var(--link); color: var(--bg); }
@@ -52,7 +59,9 @@
     <article>
       <h1>{{ page.title }}</h1>
       {% if page.subtitle %}<p class="sub">{{ page.subtitle }}</p>{% endif %}
-      {% if page.date %}<p class="by"><span>אסף לכט, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d.%-m.%Y" }}</time></span>{% if page.ai == "assisted" %}<span class="made" title="הרעיון, העמדה והעריכה של הכותב. הניסוח נעשה בעזרת בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path class="dot" d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9Z"/></svg>נכתב בעזרת AI</span>{% elsif page.ai == "none" %}<span class="made" title="הטור נכתב כולו בידי אדם, בלי בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path d="M12 20.5h8"/></svg>נכתב בלי AI</span>{% endif %}</p>{% endif %}
+      {% if page.date %}<p class="by"><span>אסף לכט, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d.%-m.%Y" }}</time></span>{% if page.ai == "assisted" %}<span class="made" title="הרעיון, העמדה והעריכה של הכותב. הניסוח והאיורים נעשו בעזרת בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path class="dot" d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9Z"/></svg>נכתב בעזרת AI</span>{% elsif page.ai == "none" %}<span class="made" title="הטור נכתב כולו בידי אדם, בלי בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path d="M12 20.5h8"/></svg>נכתב בלי AI</span>{% endif %}</p>{% endif %}
+      {% if page.audio %}<div class="listen"><p>האזנה לטור</p><audio controls preload="none" src="{{ page.slug | prepend: '/assets/audio/' | append: '.mp3' | relative_url }}"></audio>
+      <p class="pow">הקראה ממוחשבת <a href="https://bluetts.com/" target="_blank" rel="noopener" lang="en" dir="ltr">Powered by BlueTTS <img src="{{ '/assets/img/bluetts.svg' | relative_url }}" alt=""></a></p></div>{% endif %}
       {% if page.collection == "turim" %}{% assign parts = content | split: "<hr />" %}{% assign link = page.url | absolute_url %}{{ parts[0] }}
       <div class="act">
         <a class="wa" href="https://wa.me/?text={{ page.title | append: ', ' | append: page.subtitle | append: ' ' | append: link | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">שתף בוואטסאפ</a>
