@@ -54,6 +54,13 @@
     .act svg { width: 1.5rem; height: 1.5rem; flex: none; }
     .act .ln { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .act .wa { background: #128c4a; border-color: #128c4a; color: #fff; }
+    .act { margin-bottom: .75rem; }
+    .listen .act { margin-bottom: 0; }
+    .nets { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0 0 2rem; }
+    .nets a, .nets button { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; height: 2.75rem; padding: 0 .2rem; border: 0; border-radius: 2rem; background: none; color: var(--soft); font: 600 .95rem/1 "Assistant", Arial, sans-serif; cursor: pointer; }
+    .nets a:hover, .nets button:hover { color: var(--link); }
+    .nets svg { width: 1.35rem; height: 1.35rem; flex: none; }
+    .nets .ln { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .join { margin: 0 0 2rem; }
     .join label { display: block; font-weight: 700; margin: 0 0 .5rem; }
     .join div { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -81,6 +88,10 @@
         if (navigator.share) document.querySelectorAll('[data-share]').forEach(function (b) {
           b.hidden = false;
           b.onclick = function () { navigator.share({ title: {{ page.title | jsonify }}, url: {{ link | jsonify }} }).catch(function () {}); };
+        });
+        document.querySelectorAll('[data-copy]').forEach(function (b) {
+          var t = b.querySelector('span'), i = b.querySelector('svg');
+          b.onclick = function () { navigator.clipboard.writeText(b.dataset.copy).then(function () { t.textContent = 'הועתק'; i.style.display = 'none'; setTimeout(function () { t.textContent = ''; i.style.display = ''; }, 2000); }); };
         });
         // Shares the mp3 itself with the link. The file loads on the first tap; if that takes too long for the phone, a second tap sends it.
         document.querySelectorAll('[data-audio]').forEach(function (b) {
