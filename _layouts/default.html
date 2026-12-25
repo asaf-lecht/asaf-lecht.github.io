@@ -89,7 +89,7 @@
     <article>
       <h1>{{ page.title }}</h1>
       {% if page.subtitle %}<p class="sub">{{ page.subtitle }}</p>{% endif %}
-      {% if page.date %}<p class="by"><span><a href="{{ '/asaf-lecht/' | relative_url }}" rel="author">אסף לכט</a>, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d.%-m.%Y" }}</time>{% if page.posted %}, עלה לאתר ב-{{ page.posted | date: "%-d.%-m.%Y" }}{% endif %}</span>{% if page.ai == "assisted" %}<span class="made" title="הרעיון, העמדה והעריכה של הכותב. הניסוח והאיורים נעשו בעזרת בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path class="dot" d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9Z"/></svg>נכתב בעזרת AI</span>{% elsif page.ai == "none" %}<span class="made" title="הטור נכתב כולו בידי אדם, בלי בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path d="M12 20.5h8"/></svg>נכתב בלי AI</span>{% endif %}</p>{% endif %}
+      {% if page.date %}<p class="by"><span><a href="{{ '/asaf-lecht/' | relative_url }}" rel="author">אסף לכט</a>, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d.%-m.%Y" }}</time>{% if page.posted %}, עלה לאתר: <time datetime="{{ page.posted | date: '%Y-%m-%d' }}">{{ page.posted | date: "%-d.%-m.%Y" }}</time>{% endif %}</span>{% if page.ai == "assisted" %}<span class="made" title="הרעיון, העמדה והעריכה של הכותב. הניסוח והאיורים נעשו בעזרת בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path class="dot" d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9Z"/></svg>נכתב בעזרת AI</span>{% elsif page.ai == "none" %}<span class="made" title="הטור נכתב כולו בידי אדם, בלי בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path d="M12 20.5h8"/></svg>נכתב בלי AI</span>{% endif %}</p>{% endif %}
       {% if page.audio %}<div class="listen" id="listen"><p>האזנה לטור</p><audio controls preload="none" src="{{ page.slug | prepend: '/assets/audio/' | append: '.mp3' | relative_url }}"></audio>
       <p class="act snd"><button type="button" data-audio hidden><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg><span>שיתוף ההקלטה</span></button></p>
       <p class="pow">הקראה ממוחשבת <a href="https://bluetts.com/" target="_blank" rel="noopener" lang="en" dir="ltr">Powered by <img src="{{ '/assets/img/bluetts.svg' | relative_url }}" alt="" width="26" height="28"><b>BlueTTS</b></a></p></div>{% endif %}
@@ -129,6 +129,22 @@
     </article>
   </main>
   <footer class="wrap bottom"><a href="{{ '/' | relative_url }}">כל הטורים</a> <a href="{{ '/asaf-lecht/' | relative_url }}">מי אני</a>{% if site.telegram %} <a href="https://t.me/{{ site.telegram }}">הערוץ בטלגרם</a>{% endif %}</footer>
+  <script>
+    // Adds the Hebrew date before every date on the page: 25.12.2026 becomes "ט״ו בטבת תשפ״ז, 25.12.2026".
+    (function () {
+      function letters(n) {
+        var s = '';
+        [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ'], [16, 'טז'], [15, 'טו'], [10, 'י'], [9, 'ט'], [8, 'ח'], [7, 'ז'], [6, 'ו'], [5, 'ה'], [4, 'ד'], [3, 'ג'], [2, 'ב'], [1, 'א']].forEach(function (p) { while (n >= p[0]) { s += p[1]; n -= p[0]; } });
+        return s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳';
+      }
+      function hebrew(iso) {
+        var p = {};
+        new Intl.DateTimeFormat('he-u-ca-hebrew-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).formatToParts(new Date(iso + 'T12:00:00Z')).forEach(function (x) { p[x.type] = x.value; });
+        return letters(+p.day) + ' ב' + p.month.replace(/^ב(?=תשרי|חשוון|כסלו|טבת|שבט|אדר|ניסן|אייר|סיוון|תמוז|אב|אלול)/, '') + ' ' + letters(p.year % 1000);
+      }
+      try { document.querySelectorAll('time[datetime]').forEach(function (t) { t.textContent = hebrew(t.getAttribute('datetime')) + ', ' + t.textContent; }); } catch (e) {}
+    })();
+  </script>
   {% if site.kit_form %}<script>
     // Signs up without leaving the page, so the answer is in Hebrew. If Kit wants a human check, the plain form is sent instead.
     document.querySelectorAll('.news').forEach(function (n) { n.addEventListener('toggle', function () { if (n.open) n.querySelector('input').focus(); }); });
