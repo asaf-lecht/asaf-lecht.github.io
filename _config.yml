@@ -23,3 +23,6 @@ exclude:
 
 # Kit signup form number. Empty = no signup box on the site.
 kit_form: "10382131"
+
+# Telegram channel name without @. Empty = nothing is posted.
+telegram: ""
