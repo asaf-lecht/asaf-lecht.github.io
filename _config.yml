@@ -4,7 +4,9 @@ url: "https://asaf-lecht.github.io"
 lang: "he"
 locale: "he_IL"
 timezone: "Asia/Jerusalem"
-author: "אסף לכט"
+author:
+  name: "אסף לכט"
+  url: "https://asaf-lecht.github.io/asaf-lecht/"
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap

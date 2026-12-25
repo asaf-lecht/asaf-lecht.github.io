@@ -1,13 +1,18 @@
 ---
 layout: default
-lang: he
-title: "טורים"
-seo_title: "אסף לכט | Asaf Lecht, טורים על יהדות, חינוך ואקטואליה"
+title: "הטורים של אסף לכט"
+seo_title: "אסף לכט | Asaf Lecht, טורי דעה על יהדות, חינוך, כלכלה ופוליטיקה"
 permalink: /
-description: "טורי דעה על יהדות, חינוך ואקטואליה מאת אסף לכט (Asaf Lecht)"
+description: "טורי דעה מאת אסף לכט (Asaf Lecht) על יהדות, חינוך, כלכלה, פוליטיקה וכל מה שלא מסתדר עד הסוף."
+seo:
+  type: CollectionPage
 ---
+<p>אני אסף לכט. אני כותב בדרך כלל כשמשהו שכולם מסכימים עליו לא מסתדר לי. אז אני עוצר ושואל, רגע, למה? מי משלם על זה, ומה קורה אחר כך? <a href="{{ '/asaf-lecht/' | relative_url }}">עוד עליי</a></p>
 <ul class="list">
 {% assign columns = site.turim | sort: "date" | reverse %}{% for column in columns %}
   <li><a href="{{ column.url | relative_url }}">{{ column.title }}</a><p>{{ column.subtitle }}</p></li>
 {% endfor %}
 </ul>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"אסף לכט","alternateName":["Asaf Lecht","asaf-lecht.github.io"],"url":"{{ '/' | absolute_url }}"}
+</script>
