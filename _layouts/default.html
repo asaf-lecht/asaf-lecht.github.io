@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.seo_title | default: page.title }}</title>
   {% seo title=false %}
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/assistant-hebrew-wght-normal.woff2' | relative_url }}">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"אסף לכט","alternateName":"Asaf Lecht","url":"{{ '/' | absolute_url }}"}
   </script>
-  {% if site.logo %}<link rel="icon" href="{{ site.logo | relative_url }}">
+  {% if site.logo %}<link rel="icon" type="image/png" sizes="192x192" href="{{ site.logo | relative_url | replace: '.svg', '.png' }}">
   <link rel="apple-touch-icon" href="{{ site.logo | relative_url | replace: '.svg', '.png' }}">{% endif %}
   <style>
     @font-face { font-family: "Assistant"; src: url("{{ '/assets/fonts/assistant-hebrew-wght-normal.woff2' | relative_url }}") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
@@ -63,7 +65,7 @@
     .act button[hidden] { display: none; }
     .act svg { width: 1.5rem; height: 1.5rem; flex: none; }
     .act .ln { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .act .wa { background: #128c4a; border-color: #128c4a; color: #fff; }
+    .act .wa { background: #11843f; border-color: #11843f; color: #fff; }
     .act { margin-bottom: .75rem; }
     .listen .act { margin-bottom: 0; }
     .nets { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0 0 2rem; }
@@ -88,7 +90,7 @@
       <p class="act snd"><button type="button" data-audio hidden><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg><span>שיתוף ההקלטה</span></button></p>
       <p class="pow">הקראה ממוחשבת <a href="https://bluetts.com/" target="_blank" rel="noopener" lang="en" dir="ltr">Powered by <img src="{{ '/assets/img/bluetts.svg' | relative_url }}" alt="" width="26" height="28"><b>BlueTTS</b></a></p></div>{% endif %}
       {% if page.collection == "turim" %}{% assign parts = content | split: "<hr />" %}{% include actions.html %}
-      {{ parts[0] }}
+      {{ parts[0] | replace: '<img src=', '<img width="1200" height="630" loading="lazy" src=' | replace_first: ' loading="lazy"', '' }}
       {% include actions.html %}
       {% if site.kit_form %}<h2>הרשמה לניוזלטר</h2>{% endif %}
       {% include join.html %}
@@ -122,7 +124,7 @@
         var news = document.querySelector('.news');
         if (news) news.addEventListener('toggle', function () { if (news.open) news.querySelector('input').focus(); });
       </script>
-      {% if parts.size > 1 %}<hr>{{ parts[1] }}{% endif %}{% else %}{{ content }}{% endif %}
+      {% if parts.size > 1 %}<hr>{{ content | remove_first: parts[0] | remove_first: "<hr />" }}{% endif %}{% else %}{{ content }}{% endif %}
     </article>
   </main>
   <footer class="wrap bottom"><a href="{{ '/' | relative_url }}">כל הטורים</a></footer>
