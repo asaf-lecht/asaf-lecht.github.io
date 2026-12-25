@@ -32,6 +32,8 @@
     .news[open] { flex-basis: 100%; }
     .news[open] summary { display: none; }
     .news .join { margin: .25rem 0 0; }
+    .news.end summary { display: inline-block; }
+    .news.end[open] summary { display: none; }
     h1 { font-size: clamp(2.5rem, 9vw, 3.75rem); font-weight: 800; line-height: 1.1; margin: 2.5rem 0 1rem; }
     .sub { font-size: 1.4rem; line-height: 1.5; color: var(--soft); margin: 0 0 1rem; }
     .by { font-size: 1rem; color: var(--soft); margin: 0 0 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
@@ -94,8 +96,7 @@
       {% if page.collection == "turim" %}{% assign parts = content | split: "<hr />" %}{% include actions.html %}
       {{ parts[0] | replace: '<img src=', '<img width="1200" height="630" loading="lazy" src=' | replace_first: ' loading="lazy"', '' }}
       {% include actions.html %}
-      {% if site.kit_form %}<h2>הרשמה לניוזלטר</h2>{% endif %}
-      {% include join.html %}
+      {% if site.kit_form %}<details class="news end"><summary>הרשמה לניוזלטר</summary>{% include join.html %}</details>{% endif %}
       <script>
         if (navigator.share) document.querySelectorAll('[data-share]').forEach(function (b) {
           b.hidden = false;
@@ -123,8 +124,6 @@
               .catch(function () { b.disabled = false; label.textContent = 'לא נטען, נסו שוב'; });
           };
         });
-        var news = document.querySelector('.news');
-        if (news) news.addEventListener('toggle', function () { if (news.open) news.querySelector('input').focus(); });
       </script>
       {% if parts.size > 1 %}<hr>{{ content | remove_first: parts[0] | remove_first: "<hr />" }}{% endif %}{% else %}{{ content }}{% endif %}
     </article>
@@ -132,6 +131,7 @@
   <footer class="wrap bottom"><a href="{{ '/' | relative_url }}">כל הטורים</a> <a href="{{ '/asaf-lecht/' | relative_url }}">מי אני</a>{% if site.telegram %} <a href="https://t.me/{{ site.telegram }}">הערוץ בטלגרם</a>{% endif %}</footer>
   {% if site.kit_form %}<script>
     // Signs up without leaving the page, so the answer is in Hebrew. If Kit wants a human check, the plain form is sent instead.
+    document.querySelectorAll('.news').forEach(function (n) { n.addEventListener('toggle', function () { if (n.open) n.querySelector('input').focus(); }); });
     document.querySelectorAll('.join').forEach(function (f) {
       f.addEventListener('submit', function (e) {
         e.preventDefault();
