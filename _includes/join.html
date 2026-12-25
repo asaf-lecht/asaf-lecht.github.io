@@ -1,5 +1,3 @@
 {% if site.kit_form %}<form class="join" action="https://app.kit.com/forms/{{ site.kit_form }}/subscriptions" method="post">
-  <label for="mail">טור חדש ישר למייל</label>
-  <div><input id="mail" type="email" name="email_address" required autocomplete="email" dir="ltr" placeholder="name@example.com"><button>הרשמה</button></div>
-  <small>אפשר להסיר את עצמך בלחיצה, בתחתית כל מייל.</small>
+  <input type="email" name="email_address" required autocomplete="email" dir="ltr" placeholder="name@example.com" aria-label="כתובת מייל"><button>הרשמה</button>
 </form>{% endif %}

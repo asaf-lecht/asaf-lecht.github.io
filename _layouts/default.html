@@ -8,6 +8,8 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"אסף לכט","alternateName":"Asaf Lecht","url":"{{ '/' | absolute_url }}"}
   </script>
+  {% if site.logo %}<link rel="icon" href="{{ site.logo | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ site.logo | relative_url | replace: '.svg', '.png' }}">{% endif %}
   <style>
     @font-face { font-family: "Assistant"; src: url("{{ '/assets/fonts/assistant-hebrew-wght-normal.woff2' | relative_url }}") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
     @font-face { font-family: "Assistant"; src: url("{{ '/assets/fonts/assistant-latin-wght-normal.woff2' | relative_url }}") format("woff2"); font-weight: 200 800; font-display: swap; }
@@ -22,7 +24,15 @@
     .top, .bottom { font-size: 1rem; }
     .top { padding-top: 1.25rem; padding-bottom: 1.25rem; }
     .top a { color: var(--ink); font-weight: 500; text-decoration: none; }
-    .top span { color: var(--soft); font-weight: 400; margin-right: .5rem; }
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+    .home { display: inline-flex; align-items: center; gap: .6rem; }
+    .home img { width: 2.75rem; height: 2.75rem; border-radius: .6rem; }
+    .who span { color: var(--soft); font-weight: 400; margin-right: .5rem; }
+    .news summary { list-style: none; cursor: pointer; font-weight: 600; line-height: 1; padding: .7rem 1rem; border-radius: 2rem; background: var(--link); color: var(--bg); }
+    .news summary::-webkit-details-marker { display: none; }
+    .news[open] { flex-basis: 100%; }
+    .news[open] summary { display: none; }
+    .news .join { margin: .25rem 0 0; }
     h1 { font-size: clamp(2.5rem, 9vw, 3.75rem); font-weight: 800; line-height: 1.1; margin: 2.5rem 0 1rem; }
     .sub { font-size: 1.4rem; line-height: 1.5; color: var(--soft); margin: 0 0 1rem; }
     .by { font-size: 1rem; color: var(--soft); margin: 0 0 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
@@ -61,17 +71,14 @@
     .nets a:hover, .nets button:hover { color: var(--link); }
     .nets svg { width: 1.35rem; height: 1.35rem; flex: none; }
     .nets .ln { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .join { margin: 0 0 2rem; }
-    .join label { display: block; font-weight: 700; margin: 0 0 .5rem; }
-    .join div { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .join { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2rem; }
     .join input { flex: 1 1 12rem; min-width: 0; font: inherit; font-size: 1.1rem; padding: .5rem .9rem; border: 1px solid var(--soft); border-radius: 2rem; background: none; color: var(--ink); }
     .join button { font: 600 1rem/1 "Assistant", Arial, sans-serif; padding: .8rem 1.2rem; border: 0; border-radius: 2rem; background: var(--link); color: var(--bg); cursor: pointer; }
-    .join small { display: block; color: var(--soft); margin-top: .4rem; font-size: .9rem; }
     .bottom { margin-top: 3rem; padding-top: 1.25rem; padding-bottom: 2rem; border-top: 1px solid var(--line); color: var(--soft); }
   </style>
 </head>
 <body>
-  <header class="wrap top"><a href="{{ '/' | relative_url }}">אסף לכט <span lang="en" dir="ltr">Asaf Lecht</span></a></header>
+  <header class="wrap top"><a class="home" href="{{ '/' | relative_url }}">{% if site.logo %}<img src="{{ site.logo | relative_url }}" alt="" width="44" height="44">{% endif %}<span class="who">אסף לכט <span lang="en" dir="ltr">Asaf Lecht</span></span></a>{% if site.kit_form %}<details class="news"><summary>הרשמה לניוזלטר</summary>{% include join.html %}</details>{% endif %}</header>
   <main class="wrap">
     <article>
       <h1>{{ page.title }}</h1>
@@ -83,6 +90,7 @@
       {% if page.collection == "turim" %}{% assign parts = content | split: "<hr />" %}{% include actions.html %}
       {{ parts[0] }}
       {% include actions.html %}
+      {% if site.kit_form %}<h2>הרשמה לניוזלטר</h2>{% endif %}
       {% include join.html %}
       <script>
         if (navigator.share) document.querySelectorAll('[data-share]').forEach(function (b) {
@@ -111,6 +119,8 @@
               .catch(function () { b.disabled = false; label.textContent = 'לא נטען, נסו שוב'; });
           };
         });
+        var news = document.querySelector('.news');
+        if (news) news.addEventListener('toggle', function () { if (news.open) news.querySelector('input').focus(); });
       </script>
       {% if parts.size > 1 %}<hr>{{ parts[1] }}{% endif %}{% else %}{{ content }}{% endif %}
     </article>

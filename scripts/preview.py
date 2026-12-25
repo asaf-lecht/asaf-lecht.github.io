@@ -30,7 +30,7 @@ layout = (root / "_layouts/default.html").read_text(encoding="utf-8").replace("{
 layout = re.sub(r"{% include ([\w.-]+) %}", r"{% include '\1' %}", layout)
 html = markdown.markdown(body).replace('src="/assets', f'src="{root.as_uri()}/assets')
 tmp = out.with_suffix(".html")
-tmp.write_text(env.from_string(layout).render(page=page, content=html), encoding="utf-8")
+tmp.write_text(env.from_string(layout).render(page=page, content=html, site=config), encoding="utf-8")
 
 with sync_playwright() as p:
     try:
