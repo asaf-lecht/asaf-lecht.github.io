@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.seo_title | default: page.title }}</title>
+  {% seo title=false %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"אסף לכט","alternateName":"Asaf Lecht","url":"{{ '/' | absolute_url }}"}
+  </script>
+  <style>
+    @font-face { font-family: "Assistant"; src: url("{{ '/assets/fonts/assistant-hebrew-wght-normal.woff2' | relative_url }}") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+    @font-face { font-family: "Assistant"; src: url("{{ '/assets/fonts/assistant-latin-wght-normal.woff2' | relative_url }}") format("woff2"); font-weight: 200 800; font-display: swap; }
+    :root { --bg: #f3ead9; --ink: #3a332a; --soft: #665b4b; --line: #d8cbb4; --link: #7a4419; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #25211c; --ink: #ddd3c3; --soft: #a89c8a; --line: #443c32; --link: #e0ab7c; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.25rem/1.8 "Assistant", Arial, sans-serif; }
+    .wrap { max-width: 38rem; margin: 0 auto; padding: 0 1.25rem; }
+    a { color: var(--link); text-underline-offset: .2em; }
+    .top, .bottom { font-size: 1rem; }
+    .top { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .top a { color: var(--ink); font-weight: 500; text-decoration: none; }
+    .top span { color: var(--soft); font-weight: 400; margin-right: .5rem; }
+    h1 { font-size: clamp(2.5rem, 9vw, 3.75rem); font-weight: 800; line-height: 1.1; margin: 2.5rem 0 1rem; }
+    .sub { font-size: 1.4rem; line-height: 1.5; color: var(--soft); margin: 0 0 1rem; }
+    .by { font-size: 1rem; color: var(--soft); margin: 0 0 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+    p { margin: 0 0 1.25rem; }
+    article em { font-style: normal; color: var(--soft); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0 1.5rem; }
+    h2 { font-size: 1.25rem; margin: 0 0 .75rem; }
+    article ul { font-size: 1.05rem; line-height: 1.6; padding: 0 1.25rem 0 0; }
+    article li { margin-bottom: .5rem; }
+    .list { list-style: none; padding: 0; margin: 2rem 0; }
+    .list li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+    .list a { font-size: 1.6rem; font-weight: 800; line-height: 1.25; }
+    .list p { color: var(--soft); margin: .4rem 0 0; }
+    .bottom { margin-top: 3rem; padding-top: 1.25rem; padding-bottom: 2rem; border-top: 1px solid var(--line); color: var(--soft); }
+  </style>
+</head>
+<body>
+  <header class="wrap top"><a href="{{ '/' | relative_url }}">אסף לכט <span lang="en" dir="ltr">Asaf Lecht</span></a></header>
+  <main class="wrap">
+    <article>
+      <h1>{{ page.title }}</h1>
+      {% if page.subtitle %}<p class="sub">{{ page.subtitle }}</p>{% endif %}
+      {% if page.date %}<p class="by">אסף לכט, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d.%-m.%Y" }}</time></p>{% endif %}
+      {{ content }}
+    </article>
+  </main>
+  <footer class="wrap bottom"><a href="{{ '/' | relative_url }}">כל הטורים</a></footer>
+</body>
+</html>
