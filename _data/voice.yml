@@ -1,0 +1,6 @@
+# Same voice settings as the WhatsApp bot: Adam, 16 steps, speed 0.95.
+voice: adam
+steps: 16
+speed: 0.95
+seed: 1234   # same text gives the same recording
+pause: 0.6   # seconds between paragraphs

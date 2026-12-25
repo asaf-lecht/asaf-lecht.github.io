@@ -1,53 +1,46 @@
 name: Read aloud (BlueTTS)
 
-# sample: a short clip per voice, saved on the voice-samples branch. Nothing changes on the site.
-# full:   the whole column as assets/audio/SLUG.mp3.
+# Runs by itself when a column, the voice or the pronunciation list changes.
+# The player shows on the site only when the column has "audio: true".
 on:
+  push:
+    branches: [main]
+    paths: ["_turim/**", "_data/voice.yml", "_data/pronounce.yml", "scripts/tts.py"]
   workflow_dispatch:
     inputs:
-      mode:
-        description: sample or full
-        type: choice
-        options: [sample, full]
-        default: sample
       slug:
-        description: Column file name without .md
-        default: mashbio-raev
-      voices:
-        description: One voice for full, several for sample
-        default: david daniel adam jonathan
+        description: Column file name without .md (empty = whatever changed)
+        default: ""
 
 permissions:
   contents: write
+
+concurrency: read-aloud
 
 jobs:
   speak:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MODE: ${{ inputs.mode }}
       SLUG: ${{ inputs.slug }}
-      VOICES: ${{ inputs.voices }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sudo apt-get install -y -qq ffmpeg
-      - run: pip install -q "blue-onnx==3.1.0" soundfile huggingface_hub pyyaml
-      - run: python scripts/tts.py "$MODE" "$SLUG" $VOICES
+      - uses: actions/cache@v4
+        with:
+          path: .bluetts
+          key: bluetts-v3
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      # Pinned: reads vowel points (nikud) and gives repeatable recordings.
+      - run: pip install -q "blue-onnx @ git+https://github.com/maxmelichov/BlueTTS@261a785c1080dacf0c264208b6c2bbfa5009278d" pyyaml
+      - run: python scripts/tts.py $SLUG
       - name: Save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$MODE" = sample ]; then
-            git checkout --orphan voice-samples
-            git rm -rfq --cached .
-            git add -f samples
-            git commit -qm "Voice samples for $SLUG"
-            git push -f origin voice-samples
-          else
-            git add assets/audio
-            git commit -qm "Read aloud: $SLUG" || exit 0
-            git push
-          fi
+          git add assets/audio
+          git diff --cached --quiet && exit 0
+          git commit -qm "Read aloud"
+          git pull -q --rebase && git push

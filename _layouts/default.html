@@ -46,10 +46,13 @@
     .listen audio { width: 100%; display: block; }
     .listen .pow { margin: .7rem 0 0; font-weight: 400; font-size: .85rem; color: var(--soft); display: flex; justify-content: space-between; align-items: center; }
     .listen .pow a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; }
-    article .pow img { width: auto; height: 2rem; margin: 0; border-radius: 0; }
-    .act { display: flex; flex-wrap: wrap; gap: .6rem; margin: 2rem 0 0; }
-    .act a, .act button { font: 600 1.05rem/1 "Assistant", Arial, sans-serif; padding: .8rem 1.1rem; border-radius: .4rem; border: 1px solid var(--link); color: var(--link); background: none; text-decoration: none; cursor: pointer; }
-    .act .wa { background: var(--link); color: var(--bg); }
+    article .pow img { width: 1.65rem; height: 1.75rem; margin: 0; border-radius: 0; }
+    .act { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2rem; }
+    .act a, .act button { display: inline-flex; align-items: center; gap: .5rem; font: 600 1rem/1 "Assistant", Arial, sans-serif; padding: .7rem .85rem; border-radius: 2rem; border: 1px solid var(--line); color: var(--ink); background: none; text-decoration: none; cursor: pointer; }
+    .act button[hidden] { display: none; }
+    .act svg { width: 1.5rem; height: 1.5rem; flex: none; }
+    .act .ln { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .act .wa { background: #128c4a; border-color: #128c4a; color: #fff; }
     .bottom { margin-top: 3rem; padding-top: 1.25rem; padding-bottom: 2rem; border-top: 1px solid var(--line); color: var(--soft); }
   </style>
 </head>
@@ -61,20 +64,15 @@
       {% if page.subtitle %}<p class="sub">{{ page.subtitle }}</p>{% endif %}
       {% if page.date %}<p class="by"><span>אסף לכט, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d.%-m.%Y" }}</time></span>{% if page.ai == "assisted" %}<span class="made" title="הרעיון, העמדה והעריכה של הכותב. הניסוח והאיורים נעשו בעזרת בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path class="dot" d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9Z"/></svg>נכתב בעזרת AI</span>{% elsif page.ai == "none" %}<span class="made" title="הטור נכתב כולו בידי אדם, בלי בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path d="M12 20.5h8"/></svg>נכתב בלי AI</span>{% endif %}</p>{% endif %}
       {% if page.audio %}<div class="listen"><p>האזנה לטור</p><audio controls preload="none" src="{{ page.slug | prepend: '/assets/audio/' | append: '.mp3' | relative_url }}"></audio>
-      <p class="pow">הקראה ממוחשבת <a href="https://bluetts.com/" target="_blank" rel="noopener" lang="en" dir="ltr">Powered by BlueTTS <img src="{{ '/assets/img/bluetts.svg' | relative_url }}" alt=""></a></p></div>{% endif %}
-      {% if page.collection == "turim" %}{% assign parts = content | split: "<hr />" %}{% assign link = page.url | absolute_url %}{{ parts[0] }}
-      <div class="act">
-        <a class="wa" href="https://wa.me/?text={{ page.title | append: ', ' | append: page.subtitle | append: ' ' | append: link | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">שתף בוואטסאפ</a>
-        <a href="mailto:asaflecht@gmail.com?subject={{ 'תגובה לטור: ' | append: page.title | url_encode | replace: '+', '%20' }}">הגב במייל</a>
-        <button type="button" hidden data-share>שיתוף אחר</button>
-      </div>
+      <p class="pow">הקראה ממוחשבת <a href="https://bluetts.com/" target="_blank" rel="noopener" lang="en" dir="ltr">Powered by <img src="{{ '/assets/img/bluetts.svg' | relative_url }}" alt="" width="26" height="28"><b>BlueTTS</b></a></p></div>{% endif %}
+      {% if page.collection == "turim" %}{% assign parts = content | split: "<hr />" %}{% include actions.html %}
+      {{ parts[0] }}
+      {% include actions.html %}
       <script>
-        (function () {
-          var b = document.querySelector('[data-share]');
-          if (!navigator.share) return;
+        if (navigator.share) document.querySelectorAll('[data-share]').forEach(function (b) {
           b.hidden = false;
-          b.onclick = function () { navigator.share({ title: {{ page.title | jsonify }}, url: {{ link | jsonify }} }).catch(function () {}); };
-        })();
+          b.onclick = function () { navigator.share({ title: {{ page.title | jsonify }}, url: {{ page.url | absolute_url | jsonify }} }).catch(function () {}); };
+        });
       </script>
       {% if parts.size > 1 %}<hr>{{ parts[1] }}{% endif %}{% else %}{{ content }}{% endif %}
     </article>
