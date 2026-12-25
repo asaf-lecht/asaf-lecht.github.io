@@ -128,7 +128,7 @@
       {% if parts.size > 1 %}<hr>{{ content | remove_first: parts[0] | remove_first: "<hr />" }}{% endif %}{% else %}{{ content }}{% endif %}
     </article>
   </main>
-  <footer class="wrap bottom"><a href="{{ '/' | relative_url }}">כל הטורים</a> <a href="{{ '/asaf-lecht/' | relative_url }}">מי אני</a></footer>
+  <footer class="wrap bottom"><a href="{{ '/' | relative_url }}">כל הטורים</a> <a href="{{ '/asaf-lecht/' | relative_url }}">מי אני</a>{% if site.telegram %} <a href="https://t.me/{{ site.telegram }}">הערוץ בטלגרם</a>{% endif %}</footer>
   {% if site.kit_form %}<script>
     // Signs up without leaving the page, so the answer is in Hebrew. If Kit wants a human check, the plain form is sent instead.
     document.querySelectorAll('.join').forEach(function (f) {

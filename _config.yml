@@ -33,7 +33,7 @@ exclude:
 kit_form: "10382131"
 
 # Telegram channel name without @. Empty = nothing is posted.
-telegram: ""
+telegram: regalama
 
 # Logo on every page and in the browser tab, for example /assets/img/logo.svg with logo.png beside it. Empty = none.
 logo: /assets/img/logo.svg
