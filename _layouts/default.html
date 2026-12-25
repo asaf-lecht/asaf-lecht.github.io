@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.seo_title | default: page.title }}</title>
   {% seo title=false %}
-  <meta name="robots" content="max-image-preview:large">
+  <meta name="robots" content="{% if page.sitemap == false %}noindex{% else %}max-image-preview:large{% endif %}">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/assistant-hebrew-wght-normal.woff2' | relative_url }}">
   {% if site.logo %}<link rel="icon" type="image/png" sizes="192x192" href="{{ site.logo | relative_url | replace: '.svg', '.png' }}">
   <link rel="apple-touch-icon" href="{{ site.logo | relative_url | replace: '.svg', '.png' }}">{% endif %}
