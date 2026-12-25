@@ -52,6 +52,8 @@ def main():
         return print("::notice::No KIT_API_KEY secret yet, nothing was mailed.")
     for f in kit(API.replace("broadcasts", "forms"))["forms"]:
         print("Form", f["id"], f["name"])  # the number for kit_form in _config.yml
+    if os.environ.get("CHECK") == "true":
+        return print("Connected, nothing was mailed.")
     columns = list(due(datetime.now(timezone.utc).date()))
     if not columns:
         return print("No new column.")
