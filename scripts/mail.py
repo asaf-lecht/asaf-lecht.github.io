@@ -50,6 +50,8 @@ def body(slug, c):
 def main():
     if not os.environ.get("KIT_API_KEY"):
         return print("::notice::No KIT_API_KEY secret yet, nothing was mailed.")
+    for f in kit(API.replace("broadcasts", "forms"))["forms"]:
+        print("Form", f["id"], f["name"])  # the number for kit_form in _config.yml
     columns = list(due(datetime.now(timezone.utc).date()))
     if not columns:
         return print("No new column.")
