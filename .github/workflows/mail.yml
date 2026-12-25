@@ -22,8 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q pyyaml && python scripts/mail.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: pip install -q pyyaml==6.0.5
+      - run: python scripts/mail.py
         env:
           CHECK: ${{ inputs.check }}
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
