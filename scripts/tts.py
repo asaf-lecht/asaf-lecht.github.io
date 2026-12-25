@@ -18,6 +18,7 @@ def paragraphs(slug):
     _, front, body = Path(f"_turim/{slug}.md").read_text(encoding="utf-8").split("---\n", 2)
     meta = yaml.safe_load(front)
     body = body.split("\n---\n")[0].split("## מקורות")[0]
+    body = re.sub(r"!\[[^\]]*\]\([^)]+\)", "", body)
     body = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", body)
     parts = [meta["title"] + ".", meta["subtitle"]] + re.split(r"\n\s*\n", body)
     words = yaml.safe_load(Path("_data/pronounce.yml").read_text(encoding="utf-8")) or {}
