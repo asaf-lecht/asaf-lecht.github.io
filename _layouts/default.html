@@ -78,7 +78,7 @@
       <script>
         if (navigator.share) document.querySelectorAll('[data-share]').forEach(function (b) {
           b.hidden = false;
-          b.onclick = function () { navigator.share({ title: {{ page.title | jsonify }}, url: {{ page.url | absolute_url | jsonify }} }).catch(function () {}); };
+          b.onclick = function () { navigator.share({ title: {{ page.title | jsonify }}, url: {{ link | jsonify }} }).catch(function () {}); };
         });
       </script>
       {% if parts.size > 1 %}<hr>{{ parts[1] }}{% endif %}{% else %}{{ content }}{% endif %}
