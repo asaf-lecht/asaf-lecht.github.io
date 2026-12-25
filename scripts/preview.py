@@ -42,7 +42,7 @@ with sync_playwright() as p:
         tab = browser.new_page(viewport={"width": 390, "height": 844}, color_scheme=scheme)
         errors = []
         tab.on("pageerror", lambda e: errors.append(str(e)))
-        tab.add_init_script("navigator.share = navigator.share || (() => Promise.resolve())")
+        tab.add_init_script("navigator.share = navigator.share || (() => Promise.resolve()); navigator.canShare = navigator.canShare || (() => true)")
         tab.goto(tmp.as_uri())
         tab.wait_for_timeout(400)
         if end:

@@ -5,7 +5,7 @@ subtitle: "סרטון יוטיוב מהלל אבות שנמצאים שם בשב�
 description: "סרטון יוטיוב מהלל אבות שנמצאים שם בשביל הילדים. המסורת שלנו דורשת מהם להגיע הרבה קודם."
 date: 2026-12-25
 ai: assisted
-audio: false
+audio: true
 image:
   path: /assets/img/delet-achat.jpg
   width: 1200
