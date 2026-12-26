@@ -64,7 +64,9 @@ def main():
             chunks += [np.asarray(audio, dtype="float32").reshape(-1), np.zeros(int(rate * voice["pause"]), "float32")]
         wav = OUT / f"{slug}.wav"
         sf.write(wav, np.concatenate(chunks), rate)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-ac", "1",
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-i", "assets/img/logo.png", "-map", "0:a", "-map", "1:v", "-c:v", "copy",
+                        "-id3v2_version", "3", "-disposition:v", "attached_pic", "-ac", "1",
+                        "-metadata", f"comment=https://asaf-lecht.github.io/{slug}/",
                         "-metadata", f"title={parts[0].rstrip('.')}", "-metadata", "artist=אסף לכט", "-metadata", "album=רגע, למה?",
                         "-b:a", "48k", str(OUT / f"{slug}.mp3")], check=True)
         wav.unlink()

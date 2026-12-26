@@ -27,7 +27,17 @@ env.add_filter("absolute_url", lambda v: config["url"] + v)
 env.add_filter("jsonify", lambda v: json.dumps(v, ensure_ascii=False))
 env.add_filter("url_encode", lambda v: quote_plus(v))
 layout = (root / "_layouts/default.html").read_text(encoding="utf-8").replace("{% seo title=false %}", "")
-layout = re.sub(r"{% include ([\w.-]+) %}", r"{% include '\1' %}", layout)
+
+
+def include(m):
+    text = (root / "_includes" / m[1]).read_text(encoding="utf-8")
+    given = dict(re.findall(r"(\w+)=([\w.]+)", m[2]))
+    text = re.sub(r"include\.(\w+)", lambda x: given.get(x[1], "nothing"), text)
+    return re.sub(r"{% include ([\w.-]+)(.*?)%}", include, text)
+
+
+layout = re.sub(r"{% include ([\w.-]+)(.*?)%}", include, layout)
+config["static_files"] = [{"path": "/assets/img/" + f.name, "extname": f.suffix} for f in (root / "assets/img").iterdir()]
 html = markdown.markdown(body).replace('src="/assets', f'src="{root.as_uri()}/assets')
 tmp = out.with_suffix(".html")
 tmp.write_text(env.from_string(layout).render(page=page, content=html, site=config), encoding="utf-8")

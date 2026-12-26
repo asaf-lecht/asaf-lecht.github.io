@@ -85,6 +85,7 @@ def save(drawings, folder="assets/img"):
         tab.wait_for_timeout(500)
         for name in drawings:
             tab.locator(f"#{name}").screenshot(path=str(target / f"{name}.jpg"), type="jpeg", quality=84)
+            Image.open(target / f"{name}.jpg").convert("RGB").save(target / f"{name}.webp", quality=78, method=6)  # the light copy the page shows
     page.unlink()
     rows = -(-len(drawings) // 2)
     sheet = Image.new("RGB", (1220, rows * 325), "white")

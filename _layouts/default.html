@@ -6,6 +6,8 @@
   <title>{{ page.seo_title | default: page.title }}</title>
   {% seo title=false %}
   <meta name="robots" content="{% if page.sitemap == false %}noindex{% else %}max-image-preview:large{% endif %}">
+  {% assign pics = site.static_files | where: "extname", ".webp" | map: "path" %}{% if page.collection == "turim" %}{% assign hero = page.image.path | replace: ".jpg", ".webp" %}{% if pics contains hero %}<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="{{ hero | relative_url }}">
+  {% endif %}{% endif %}<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
   <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/assistant-hebrew-wght-normal.woff2' | relative_url }}">
   {% if site.logo %}<link rel="icon" type="image/png" sizes="192x192" href="{{ site.logo | relative_url | replace: '.svg', '.png' }}">
   <link rel="apple-touch-icon" href="{{ site.logo | relative_url | replace: '.svg', '.png' }}">{% endif %}
@@ -44,6 +46,7 @@
     .made .dot { fill: var(--link); stroke: none; }
     p { margin: 0 0 1.25rem; }
     article em { font-style: normal; color: var(--soft); }
+    #text p img { background: var(--line); }
     article hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0 1.5rem; }
     h2 { font-size: 1.25rem; margin: 0 0 .75rem; }
     article ul { font-size: 1.05rem; line-height: 1.6; padding: 0 1.25rem 0 0; }
@@ -56,6 +59,13 @@
     .listen { margin: 0 0 2rem; }
     .listen audio { width: 100%; display: block; }
     .listen .pow { margin: .5rem 0 0; font-size: .85rem; line-height: 1.3; color: var(--soft); text-align: left; }
+    .under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: .35rem; }
+    .under .pow, .under .tools { margin: 0; }
+    .tools { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin: -1.5rem 0 1rem; }
+    .tools button { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--soft); font: 600 .95rem/1 "Assistant", Arial, sans-serif; cursor: pointer; }
+    .tools button:hover { color: var(--link); }
+    .tools svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .source { display: none; }
     .listen .pow a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; }
     article .pow img { width: 1.65rem; height: 1.75rem; margin: 0; border-radius: 0; }
     .act { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2rem; }
@@ -92,6 +102,17 @@
       .act .news summary { padding: .95rem .7rem; }
       .act svg { width: 1.35rem; height: 1.35rem; }
     }
+    @media print {
+      @page { margin: 2cm; }
+      :root { --bg: #fff; --ink: #000; --soft: #444; --line: #bbb; --link: #000; }
+      body { font-size: 12pt; line-height: 1.6; }
+      .top nav, .news, .act, .ask, .nets, .listen, .tools, .bottom { display: none; }
+      .wrap { max-width: none; padding: 0; }
+      h1 { font-size: 26pt; margin: 1rem 0 .5rem; }
+      h1, h2 { break-after: avoid; }
+      #text p img { max-height: 8cm; object-fit: contain; background: none; break-inside: avoid; }
+      .source { display: block; margin: 1.5rem 0 0; padding-top: .75rem; border-top: 1px solid var(--line); font-size: 10pt; }
+    }
   </style>
 </head>
 <body>
@@ -104,10 +125,11 @@
       {% if page.subtitle %}<p class="sub">{{ page.subtitle }}</p>{% endif %}
       {% if page.date %}<p class="by"><span><a href="{{ '/asaf-lecht/' | relative_url }}" rel="author">אסף לכט</a>, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d.%-m.%Y" }}</time>{% if page.posted %}, עלה לאתר: <time datetime="{{ page.posted | date: '%Y-%m-%d' }}">{{ page.posted | date: "%-d.%-m.%Y" }}</time>{% endif %}</span>{% if page.ai == "assisted" %}<span class="made" title="הרעיון, העמדה והעריכה של הכותב. הניסוח והאיורים נעשו בעזרת בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path class="dot" d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9Z"/></svg>נכתב בעזרת AI</span>{% elsif page.ai == "none" %}<span class="made" title="הטור נכתב כולו בידי אדם, בלי בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path d="M12 20.5h8"/></svg>נכתב בלי AI</span>{% endif %}</p>{% endif %}
       {% if page.collection == "turim" %}{% assign parts = content | split: "<hr />" %}{% include actions.html audio=page.audio %}
-      {% if page.audio %}<div class="listen" id="listen"><audio controls preload="none" aria-label="הקראה של הטור" src="{{ page.slug | prepend: '/assets/audio/' | append: '.mp3' | relative_url }}"></audio>
-      <p class="pow"><a href="https://bluetts.com/" target="_blank" rel="noopener" lang="en" dir="ltr">Powered by <img src="{{ '/assets/img/bluetts.svg' | relative_url }}" alt="" width="26" height="28"><b>BlueTTS</b></a></p></div>{% endif %}
-      {{ parts[0] | replace: '<img src=', '<img width="1200" height="630" loading="lazy" src=' | replace_first: ' loading="lazy"', '' }}
+      {% if page.audio %}<div class="listen" id="listen"><audio controls preload="metadata" aria-label="הקראה של הטור" src="{{ page.slug | prepend: '/assets/audio/' | append: '.mp3' | relative_url }}"></audio>
+      <div class="under">{% include tools.html %}<p class="pow"><a href="https://bluetts.com/" target="_blank" rel="noopener" lang="en" dir="ltr">Powered by <img src="{{ '/assets/img/bluetts.svg' | relative_url }}" alt="" width="26" height="28"><b>BlueTTS</b></a></p></div></div>{% else %}{% include tools.html %}{% endif %}
+      {% assign text = parts[0] | replace: '<img src=', '<img width="1200" height="630" decoding="async" src=' %}{% for pic in pics %}{% assign jpg = pic | replace: ".webp", ".jpg" %}{% assign text = text | replace: jpg, pic %}{% endfor %}<div id="text">{{ text }}</div>
       {% include actions.html news=site.kit_form %}
+      {% include tools.html %}
       <script>
         // Opens the phone's share window. Where there is none, the button copies the link.
         document.querySelectorAll('[data-share]').forEach(function (b) {
@@ -117,39 +139,80 @@
             navigator.clipboard.writeText({{ link | jsonify }}).then(function () { t.textContent = 'הקישור הועתק'; setTimeout(function () { t.textContent = idle; }, 2000); });
           };
         });
-        // Shares the mp3 itself with the link. The phone must download the whole file before it can send it, so the button shows the progress. A slow download needs a second tap.
-        document.querySelectorAll('[data-audio]').forEach(function (b) {
-          var label = b.querySelector('span'), idle = label.textContent, file;
-          var probe = new File([''], 'a.mp3', { type: 'audio/mpeg' });
-          if (!navigator.canShare || !navigator.canShare({ files: [probe] })) return;
-          b.hidden = false;
-          function send() {
-            return navigator.share({ files: [file], title: {{ page.title | jsonify }}, text: {{ page.title | append: ', לקריאת הטור ' | append: link | jsonify }} })
-              .then(function () { label.textContent = idle; }, function (e) { label.textContent = e.name === 'NotAllowedError' ? 'מוכן, לחצו שוב' : idle; });
-          }
-          b.onclick = function () {
-            if (file) return send();
-            label.textContent = 'מוריד הקלטה…'; b.disabled = true;
-            fetch(document.querySelector('.listen audio').src).then(function (r) {
+        var home = {{ page.url | absolute_url | jsonify }}, name = {{ page.title | jsonify }};
+        var credit = name + ', מאת אסף לכט, מהבלוג "רגע, למה?"';
+        function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+        // The recording. It loads quietly after the page is ready, so playing and sharing start at once. Not on slow or saving connections.
+        (function () {
+          var player = document.querySelector('.listen audio'), button = document.querySelector('[data-audio]'), file, loading, got = 0;
+          if (!player) return;
+          var label = button.querySelector('span'), idle = label.textContent;
+          function load() {
+            return loading = loading || fetch(player.src).then(function (r) {
               if (!r.ok) throw r;
-              var all = +r.headers.get('Content-Length'), got = 0, bits = [];
+              var all = +r.headers.get('Content-Length'), done = 0, bits = [];
               if (!r.body || !all) return r.blob();
               var reader = r.body.getReader();
               return (function next() {
                 return reader.read().then(function (x) {
                   if (x.done) return new Blob(bits);
-                  bits.push(x.value); got += x.value.length;
-                  label.textContent = 'מוריד הקלטה, ' + Math.min(100, Math.round(100 * got / all)) + '%';
+                  bits.push(x.value); done += x.value.length; got = Math.min(100, Math.round(100 * done / all));
+                  if (button.disabled) label.textContent = 'מוריד הקלטה, ' + got + '%';
                   return next();
                 });
               })();
-            })
-              .then(function (d) { file = new File([d], {{ page.title | append: '.mp3' | jsonify }}, { type: 'audio/mpeg' }); b.disabled = false; return send(); })
-              .catch(function () { b.disabled = false; label.textContent = 'לא נטען, נסו שוב'; });
+            }).then(function (d) {
+              // The name and the source are in the file name, because some apps drop the message that comes with a file.
+              file = new File([d], name + ', אסף לכט, רגע למה.mp3', { type: 'audio/mpeg' });
+              if (player.paused && !player.currentTime) player.src = URL.createObjectURL(file);
+            }).catch(function (e) { loading = null; throw e; });
+          }
+          var line = navigator.connection || {};
+          if (!line.saveData && !/2g|3g/.test(line.effectiveType || '')) addEventListener('load', function () { setTimeout(function () { load().catch(function () {}); }, 300); });
+          if (!navigator.canShare || !navigator.canShare({ files: [new File([''], 'a.mp3', { type: 'audio/mpeg' })] })) return;
+          button.hidden = false;
+          var note = 'להאזנה: ' + credit + '\nלקריאת הטור המלא: ' + {{ link | jsonify }};
+          function send() {
+            if (navigator.clipboard) navigator.clipboard.writeText(note).catch(function () {});
+            return navigator.share({ files: [file], title: name, text: note })
+              .then(function () { label.textContent = 'הקישור הועתק, אפשר להדביק'; setTimeout(function () { label.textContent = idle; }, 6000); },
+                    function (e) { label.textContent = e.name === 'NotAllowedError' ? 'מוכן, לחצו שוב' : idle; });
+          }
+          button.onclick = function () {
+            if (file) return send();
+            button.disabled = true; label.textContent = 'מוריד הקלטה, ' + got + '%';
+            load().then(function () { button.disabled = false; return send(); }).catch(function () { button.disabled = false; label.textContent = 'לא נטען, נסו שוב'; });
+          };
+        })();
+        // Copying a passage adds the source. Short bits (a word, a verse reference) are copied as they are.
+        document.querySelector('article').addEventListener('copy', function (e) {
+          var picked = getSelection(), t = String(picked);
+          if (!e.clipboardData || t.length < 60) return;
+          var box = document.createElement('div');
+          for (var i = 0; i < picked.rangeCount; i++) box.appendChild(picked.getRangeAt(i).cloneContents());
+          e.clipboardData.setData('text/plain', t + '\n\nמתוך ' + credit + '\n' + home);
+          e.clipboardData.setData('text/html', '<div dir="rtl">' + box.innerHTML + '<p>מתוך <a href="' + home + '">' + esc(credit) + '</a></p></div>');
+          e.preventDefault();
+        });
+        // The whole column, clean, with its source.
+        document.querySelectorAll('[data-text]').forEach(function (b) {
+          var t = b.querySelector('span'), idle = t.textContent;
+          b.onclick = function () {
+            var body = document.getElementById('text').cloneNode(true), sub = document.querySelector('.sub');
+            body.querySelectorAll('img').forEach(function (i) { (i.closest('p') || i).remove(); });
+            sub = sub ? sub.textContent : '';
+            var plain = [name, sub].concat([].map.call(body.querySelectorAll('p, h2, li, blockquote'), function (x) { return x.textContent.trim(); }), [credit + '\n' + home]).filter(Boolean).join('\n\n');
+            var rich = '<div dir="rtl"><h1>' + esc(name) + '</h1><p>' + esc(sub) + '</p>' + body.innerHTML + '<p><a href="' + home + '">' + esc(credit) + '</a></p></div>';
+            var done = function () { t.textContent = 'הטור הועתק'; setTimeout(function () { t.textContent = idle; }, 2500); };
+            var basic = function () { return navigator.clipboard.writeText(plain).then(done); };
+            if (!window.ClipboardItem || !navigator.clipboard.write) return basic();
+            navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([plain], { type: 'text/plain' }), 'text/html': new Blob([rich], { type: 'text/html' }) })]).then(done, basic);
           };
         });
+        document.querySelectorAll('[data-print]').forEach(function (b) { b.onclick = function () { print(); }; });
       </script>
       {% if parts.size > 1 %}<hr>{{ content | remove_first: parts[0] | remove_first: "<hr />" }}{% endif %}{% else %}{{ content }}{% endif %}
+      {% if page.collection == "turim" %}<p class="source">{{ page.title }}, מאת אסף לכט. פורסם בבלוג "רגע, למה?": <span dir="ltr">{{ page.url | absolute_url }}</span></p>{% endif %}
     </article>
   </main>
   <footer class="wrap bottom"><p><a href="{{ '/' | relative_url }}">כל הטורים</a> <a href="{{ '/asaf-lecht/' | relative_url }}">מי אני</a>{% if site.telegram %} <a href="https://t.me/{{ site.telegram }}">הערוץ בטלגרם</a>{% endif %} <a href="mailto:asaflecht@gmail.com">כתבו לי</a></p>
