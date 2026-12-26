@@ -1,6 +1,6 @@
 """Emails a new column to the subscribers through Kit (free plan, api.kit.com v4).
 
-A column is mailed once, only in the 3 days after its date. "mail: false" in the column skips it.
+A column is mailed once, only in the 3 days after its date. Columns that wait together go in one email. "mail: false" in the column skips it.
 Kit itself remembers what was sent (the slug is kept in the broadcast's description),
 and adds the unsubscribe link to every email. Needs the KIT_API_KEY secret.
 """
@@ -23,10 +23,12 @@ def kit(url, data=None):
 
 
 def due(today):
+    found = []
     for f in sorted(Path("_turim").glob("*.md")):
         c = yaml.safe_load(f.read_text(encoding="utf-8").split("---\n", 2)[1])
         if c.get("mail", True) and c.get("published", True) and timedelta(0) <= today - c["date"] <= timedelta(days=3):
-            yield f.stem, c
+            found.append((f.stem, c))
+    return sorted(found, key=lambda x: x[1]["date"])
 
 
 def live(url):
@@ -40,11 +42,16 @@ def live(url):
     return False
 
 
-def body(slug, c):
+def block(slug, c):
     url, image = f"{SITE}/{slug}/", (c.get("image") or {}).get("path")
-    picture = f'<p><a href="{url}"><img src="{SITE}{image}" alt="{escape(c["image"].get("alt", ""), True)}" width="600" style="width:100%;height:auto"></a></p>' if image else ""
-    return (f'<div dir="rtl" style="direction:rtl;text-align:right;font-size:18px;line-height:1.6"><h1>{escape(c["title"])}</h1>'
-            f'<p>{escape(c.get("subtitle", ""))}</p>{picture}<p><a href="{url}">לקריאת הטור המלא</a></p><p>אסף לכט</p></div>')
+    picture = f'<p><a href="{url}"><img src="{SITE}{image}" alt="{escape(c["image"].get("alt", ""), True)}" width="360" style="width:100%;max-width:360px;height:auto"></a></p>' if image else ""
+    return (f'<h1>{escape(c["title"])}</h1><p>{escape(c.get("subtitle", ""))}</p>{picture}'
+            f'<p><a href="{url}">לקריאת הטור המלא</a></p>')
+
+
+def body(columns):
+    return ('<div dir="rtl" style="direction:rtl;text-align:right;font-size:18px;line-height:1.6">'
+            + "<hr>".join(block(*x) for x in columns) + f'<p>אסף לכט</p><p><a href="{SITE}/">לכל הטורים</a></p></div>')
 
 
 def main():
@@ -57,17 +64,21 @@ def main():
     columns = list(due(datetime.now(timezone.utc).date()))
     if not columns:
         return print("No new column.")
-    sent = {b.get("description") for b in kit(API + "?per_page=500")["broadcasts"]}
-    for slug, c in columns:
-        if f"column:{slug}" in sent:
-            print(slug, "was already mailed")
-            continue
+    sent = {x for b in kit(API + "?per_page=500")["broadcasts"] for x in (b.get("description") or "").split()}
+    waiting = [(slug, c) for slug, c in columns if f"column:{slug}" not in sent]
+    if not waiting:
+        return print("Everything was already mailed.")
+    for slug, _ in waiting:
         if not live(f"{SITE}/{slug}/"):
             sys.exit(f"{slug} is not live, not mailed")
-        at = (datetime.now(timezone.utc) + timedelta(minutes=WAIT)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        b = kit(API, {"subject": c["title"], "preview_text": c.get("subtitle", ""), "content": body(slug, c), "description": f"column:{slug}",
-                      "public": False, "published_at": at, "send_at": at, "subscriber_filter": []})["broadcast"]
-        print(slug, "goes out at", b["send_at"])
+    waiting.reverse()  # the newest first
+    first = waiting[0][1]
+    more = " | ".join(c["title"] for _, c in waiting[1:])
+    at = (datetime.now(timezone.utc) + timedelta(minutes=WAIT)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    b = kit(API, {"subject": first["title"] + (f" | {more}" if more else ""), "preview_text": first.get("subtitle", ""), "content": body(waiting),
+                  "description": " ".join(f"column:{slug}" for slug, _ in waiting),
+                  "public": False, "published_at": at, "send_at": at, "subscriber_filter": []})["broadcast"]
+    print(", ".join(slug for slug, _ in waiting), "goes out at", b["send_at"])
 
 
 if __name__ == "__main__":
