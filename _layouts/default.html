@@ -163,7 +163,7 @@
               })();
             }).then(function (d) {
               // The name and the source are in the file name, because some apps drop the message that comes with a file.
-              file = new File([d], name + ', אסף לכט, רגע למה.mp3', { type: 'audio/mpeg' });
+              file = new File([d], '״' + name + '״, מתוך ״רגע, למה״, הבלוג של אסף לכט.mp3', { type: 'audio/mpeg' });
               if (player.paused && !player.currentTime) player.src = URL.createObjectURL(file);
             }).catch(function (e) { loading = null; throw e; });
           }
@@ -171,11 +171,12 @@
           if (!line.saveData && !/2g|3g/.test(line.effectiveType || '')) addEventListener('load', function () { setTimeout(function () { load().catch(function () {}); }, 300); });
           if (!navigator.canShare || !navigator.canShare({ files: [new File([''], 'a.mp3', { type: 'audio/mpeg' })] })) return;
           button.hidden = false;
-          var note = 'להאזנה: ' + credit + '\nלקריאת הטור המלא: ' + {{ link | jsonify }};
+          var note = 'הקלטה של ' + credit + '.\nלקריאת הטור המלא: ' + {{ link | jsonify }};
           function send() {
             if (navigator.clipboard) navigator.clipboard.writeText(note).catch(function () {});
+            label.textContent = 'ההודעה הועתקה, הדביקו אותה ליד הקובץ';
             return navigator.share({ files: [file], title: name, text: note })
-              .then(function () { label.textContent = 'הקישור הועתק, אפשר להדביק'; setTimeout(function () { label.textContent = idle; }, 6000); },
+              .then(function () { setTimeout(function () { label.textContent = idle; }, 15000); },
                     function (e) { label.textContent = e.name === 'NotAllowedError' ? 'מוכן, לחצו שוב' : idle; });
           }
           button.onclick = function () {
