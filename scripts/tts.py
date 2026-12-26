@@ -66,7 +66,7 @@ def main():
         sf.write(wav, np.concatenate(chunks), rate)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-ac", "1",
                         "-metadata", f"title={parts[0].rstrip('.')}", "-metadata", "artist=אסף לכט", "-metadata", "album=רגע, למה?",
-                        "-b:a", "96k", str(OUT / f"{slug}.mp3")], check=True)
+                        "-b:a", "48k", str(OUT / f"{slug}.mp3")], check=True)
         wav.unlink()
         stamp.write_text(key + "\n")
         print("Read", slug)

@@ -24,6 +24,9 @@
     .top { padding-top: 1.25rem; padding-bottom: 1.25rem; }
     .top a { color: var(--ink); font-weight: 500; text-decoration: none; }
     .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+    .top nav { display: flex; gap: .25rem 1.25rem; margin-inline-end: auto; margin-inline-start: .75rem; }
+    .top nav a { padding: .6rem 0; }
+    .top nav a:hover, .top nav [aria-current] { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
     .home { display: inline-flex; align-items: center; gap: .6rem; }
     .home img { height: 4.5rem; width: auto; display: block; }
     .who span { color: var(--soft); font-weight: 400; margin-right: .5rem; }
@@ -32,8 +35,6 @@
     .news[open] { flex-basis: 100%; }
     .news[open] summary { display: none; }
     .news .join { margin: .25rem 0 0; }
-    .news.end summary { display: inline-block; }
-    .news.end[open] summary { display: none; }
     h1 { font-size: clamp(2.5rem, 9vw, 3.75rem); font-weight: 800; line-height: 1.1; margin: 2.5rem 0 1rem; }
     .sub { font-size: 1.4rem; line-height: 1.5; color: var(--soft); margin: 0 0 1rem; }
     .by { font-size: 1rem; color: var(--soft); margin: 0 0 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
@@ -52,22 +53,22 @@
     .list a { font-size: 1.6rem; font-weight: 800; line-height: 1.25; }
     .list p { color: var(--soft); margin: .4rem 0 0; }
     article p img { width: 100%; height: auto; display: block; border-radius: .4rem; margin: .5rem 0 1.75rem; }
-    .listen { margin: 0 0 2rem; padding: 1rem 1.1rem .8rem; border: 1px solid var(--line); border-radius: .5rem; }
-    .listen p { margin: 0 0 .5rem; font-weight: 700; font-size: 1.1rem; line-height: 1.3; }
+    .listen { margin: 0 0 2rem; }
     .listen audio { width: 100%; display: block; }
-    .listen .pow { margin: .7rem 0 0; font-weight: 400; font-size: .85rem; color: var(--soft); display: flex; justify-content: space-between; align-items: center; }
+    .listen .pow { margin: .5rem 0 0; font-size: .85rem; line-height: 1.3; color: var(--soft); text-align: left; }
     .listen .pow a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; }
     article .pow img { width: 1.65rem; height: 1.75rem; margin: 0; border-radius: 0; }
     .act { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2rem; }
     .act a, .act button { display: inline-flex; align-items: center; gap: .5rem; font: 600 1rem/1 "Assistant", Arial, sans-serif; padding: .7rem .85rem; border-radius: 2rem; border: 1px solid var(--line); color: var(--ink); background: none; text-decoration: none; cursor: pointer; }
-    .listen .snd { margin: .7rem 0 0; font-weight: 400; }
     .act button[hidden] { display: none; }
     .act svg { width: 1.5rem; height: 1.5rem; flex: none; }
     .act .ln { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .act .wa { background: #11843f; border-color: #11843f; color: #fff; }
     .act { margin-bottom: .75rem; }
-    .listen .act { margin-bottom: 0; }
-    .nets { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0 0 2rem; }
+    .act .news { font-size: 1rem; margin-inline-start: auto; align-self: center; }
+    .act .news summary { padding: .95rem 1rem; }
+    .act .news[open] { margin: 0; }
+    .ask { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--soft); }
+    .nets { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0 0 2rem; margin-inline-start: -.6rem; }
     .nets a, .nets button { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; height: 2.75rem; padding: 0 .2rem; border: 0; border-radius: 2rem; background: none; color: var(--soft); font: 600 .95rem/1 "Assistant", Arial, sans-serif; cursor: pointer; }
     .nets a:hover, .nets button:hover { color: var(--link); }
     .nets svg { width: 1.35rem; height: 1.35rem; flex: none; }
@@ -80,33 +81,43 @@
     .by a { color: inherit; }
     .bottom a { display: inline-block; padding: .4rem 0; }
     .bottom a + a { margin-inline-start: 1.25rem; }
+    .bottom p { margin: 0; }
+    .bottom .copy { font-size: .9rem; }
     .bottom { margin-top: 3rem; padding-top: 1.25rem; padding-bottom: 2rem; border-top: 1px solid var(--line); color: var(--soft); }
+    @media (max-width: 30rem) {
+      .top nav { order: 3; flex-basis: 100%; margin: 0; gap: .25rem 1.5rem; }
+      .nets { gap: 0; }
+      .act { gap: .35rem; }
+      .act a, .act button { gap: .4rem; padding: .7rem .6rem; }
+      .act .news summary { padding: .95rem .7rem; }
+      .act svg { width: 1.35rem; height: 1.35rem; }
+    }
   </style>
 </head>
 <body>
-  <header class="wrap top"><a class="home" href="{{ '/' | relative_url }}">{% if site.logo %}<img src="{{ site.logo | relative_url }}" alt="רגע, למה? הבלוג של אסף לכט" width="92" height="72">{% else %}אסף לכט{% endif %}</a>{% if site.kit_form %}<details class="news"><summary>הרשמה לניוזלטר</summary>{% include join.html %}</details>{% endif %}</header>
+  <header class="wrap top"><a class="home" href="{{ '/' | relative_url }}">{% if site.logo %}<img src="{{ site.logo | relative_url }}" alt="רגע, למה? הבלוג של אסף לכט" width="92" height="72">{% else %}אסף לכט{% endif %}</a>
+    <nav aria-label="ראשי"><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>כל הטורים</a><a href="{{ '/asaf-lecht/' | relative_url }}"{% if page.url == '/asaf-lecht/' %} aria-current="page"{% endif %}>מי אני</a>{% if site.telegram %}<a href="https://t.me/{{ site.telegram }}">טלגרם</a>{% endif %}</nav>
+    {% if site.kit_form %}<details class="news"><summary>הרשמה לניוזלטר</summary>{% include join.html %}</details>{% endif %}</header>
   <main class="wrap">
     <article>
       <h1>{{ page.title }}</h1>
       {% if page.subtitle %}<p class="sub">{{ page.subtitle }}</p>{% endif %}
       {% if page.date %}<p class="by"><span><a href="{{ '/asaf-lecht/' | relative_url }}" rel="author">אסף לכט</a>, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d.%-m.%Y" }}</time>{% if page.posted %}, עלה לאתר: <time datetime="{{ page.posted | date: '%Y-%m-%d' }}">{{ page.posted | date: "%-d.%-m.%Y" }}</time>{% endif %}</span>{% if page.ai == "assisted" %}<span class="made" title="הרעיון, העמדה והעריכה של הכותב. הניסוח והאיורים נעשו בעזרת בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path class="dot" d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9Z"/></svg>נכתב בעזרת AI</span>{% elsif page.ai == "none" %}<span class="made" title="הטור נכתב כולו בידי אדם, בלי בינה מלאכותית."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5C12 4 7 9 5.8 16.2L4 20.5M5.8 16.2C11 16.6 15 14.6 16.8 10.6h-3.6M16.8 10.6C18.4 8.8 19.4 6.4 19.5 3.5Z"/><path d="M12 20.5h8"/></svg>נכתב בלי AI</span>{% endif %}</p>{% endif %}
-      {% if page.audio %}<div class="listen" id="listen"><p>האזנה לטור</p><audio controls preload="none" src="{{ page.slug | prepend: '/assets/audio/' | append: '.mp3' | relative_url }}"></audio>
-      <p class="act snd"><button type="button" data-audio hidden><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg><span>שיתוף ההקלטה</span></button></p>
-      <p class="pow">הקראה ממוחשבת <a href="https://bluetts.com/" target="_blank" rel="noopener" lang="en" dir="ltr">Powered by <img src="{{ '/assets/img/bluetts.svg' | relative_url }}" alt="" width="26" height="28"><b>BlueTTS</b></a></p></div>{% endif %}
-      {% if page.collection == "turim" %}{% assign parts = content | split: "<hr />" %}{% include actions.html %}
+      {% if page.collection == "turim" %}{% assign parts = content | split: "<hr />" %}{% include actions.html audio=page.audio %}
+      {% if page.audio %}<div class="listen" id="listen"><audio controls preload="none" aria-label="הקראה של הטור" src="{{ page.slug | prepend: '/assets/audio/' | append: '.mp3' | relative_url }}"></audio>
+      <p class="pow"><a href="https://bluetts.com/" target="_blank" rel="noopener" lang="en" dir="ltr">Powered by <img src="{{ '/assets/img/bluetts.svg' | relative_url }}" alt="" width="26" height="28"><b>BlueTTS</b></a></p></div>{% endif %}
       {{ parts[0] | replace: '<img src=', '<img width="1200" height="630" loading="lazy" src=' | replace_first: ' loading="lazy"', '' }}
-      {% include actions.html %}
-      {% if site.kit_form %}<details class="news end"><summary>הרשמה לניוזלטר</summary>{% include join.html %}</details>{% endif %}
+      {% include actions.html news=site.kit_form %}
       <script>
-        if (navigator.share) document.querySelectorAll('[data-share]').forEach(function (b) {
-          b.hidden = false;
-          b.onclick = function () { navigator.share({ title: {{ page.title | jsonify }}, url: {{ link | jsonify }} }).catch(function () {}); };
+        // Opens the phone's share window. Where there is none, the button copies the link.
+        document.querySelectorAll('[data-share]').forEach(function (b) {
+          var t = b.querySelector('span'), idle = t.textContent;
+          b.onclick = function () {
+            if (navigator.share) return navigator.share({ title: {{ page.title | jsonify }}, url: {{ link | jsonify }} }).catch(function () {});
+            navigator.clipboard.writeText({{ link | jsonify }}).then(function () { t.textContent = 'הקישור הועתק'; setTimeout(function () { t.textContent = idle; }, 2000); });
+          };
         });
-        document.querySelectorAll('[data-copy]').forEach(function (b) {
-          var t = b.querySelector('span'), i = b.querySelector('svg');
-          b.onclick = function () { navigator.clipboard.writeText(b.dataset.copy).then(function () { t.textContent = 'הועתק'; i.style.display = 'none'; setTimeout(function () { t.textContent = ''; i.style.display = ''; }, 2000); }); };
-        });
-        // Shares the mp3 itself with the link. The file loads on the first tap; if that takes too long for the phone, a second tap sends it.
+        // Shares the mp3 itself with the link. The phone must download the whole file before it can send it, so the button shows the progress. A slow download needs a second tap.
         document.querySelectorAll('[data-audio]').forEach(function (b) {
           var label = b.querySelector('span'), idle = label.textContent, file;
           var probe = new File([''], 'a.mp3', { type: 'audio/mpeg' });
@@ -118,8 +129,21 @@
           }
           b.onclick = function () {
             if (file) return send();
-            label.textContent = 'טוען…'; b.disabled = true;
-            fetch(document.querySelector('.listen audio').src).then(function (r) { if (!r.ok) throw r; return r.blob(); })
+            label.textContent = 'מוריד הקלטה…'; b.disabled = true;
+            fetch(document.querySelector('.listen audio').src).then(function (r) {
+              if (!r.ok) throw r;
+              var all = +r.headers.get('Content-Length'), got = 0, bits = [];
+              if (!r.body || !all) return r.blob();
+              var reader = r.body.getReader();
+              return (function next() {
+                return reader.read().then(function (x) {
+                  if (x.done) return new Blob(bits);
+                  bits.push(x.value); got += x.value.length;
+                  label.textContent = 'מוריד הקלטה, ' + Math.min(100, Math.round(100 * got / all)) + '%';
+                  return next();
+                });
+              })();
+            })
               .then(function (d) { file = new File([d], {{ page.title | append: '.mp3' | jsonify }}, { type: 'audio/mpeg' }); b.disabled = false; return send(); })
               .catch(function () { b.disabled = false; label.textContent = 'לא נטען, נסו שוב'; });
           };
@@ -128,7 +152,8 @@
       {% if parts.size > 1 %}<hr>{{ content | remove_first: parts[0] | remove_first: "<hr />" }}{% endif %}{% else %}{{ content }}{% endif %}
     </article>
   </main>
-  <footer class="wrap bottom"><a href="{{ '/' | relative_url }}">כל הטורים</a> <a href="{{ '/asaf-lecht/' | relative_url }}">מי אני</a>{% if site.telegram %} <a href="https://t.me/{{ site.telegram }}">הערוץ בטלגרם</a>{% endif %}</footer>
+  <footer class="wrap bottom"><p><a href="{{ '/' | relative_url }}">כל הטורים</a> <a href="{{ '/asaf-lecht/' | relative_url }}">מי אני</a>{% if site.telegram %} <a href="https://t.me/{{ site.telegram }}">הערוץ בטלגרם</a>{% endif %} <a href="mailto:asaflecht@gmail.com">כתבו לי</a></p>
+    <p class="copy">© {{ site.time | date: "%Y" }} אסף לכט, <span lang="en" dir="ltr">Asaf Lecht</span>. כל הזכויות שמורות.</p></footer>
   <script>
     // Adds the Hebrew date before every date on the page: 25.12.2026 becomes "ט״ו בטבת תשפ״ז, 25.12.2026".
     (function () {
