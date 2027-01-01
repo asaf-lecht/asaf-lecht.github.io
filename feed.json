@@ -1,0 +1,64 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "רגע, למה?",
+  "home_page_url": "https://asaf-lecht.github.io/",
+  "feed_url": "https://asaf-lecht.github.io/feed.json",
+  "language": "he",
+  "items": [
+    {
+      "id": "column-6",
+      "url": "https://asaf-lecht.github.io/mahu-nes/",
+      "title": "מהו נס?",
+      "summary": "במקרא נס הוא מוט או דגל, ואצל חז\"ל זה כבר דבר שקרה. אז למה מתכוונים היום כשאומרים נס?",
+      "image": "https://asaf-lecht.github.io/assets/img/narmer-nes-share.jpg",
+      "date_published": "2027-01-01T00:00:00+02:00",
+      "tags": ["ניסים","חז\"ל","רש\"י"],
+      "_whatsapp_status": "מהו נס?\n\nבמקרא נס הוא מוט או דגל, ואצל חז\"ל זה כבר דבר שקרה. אז למה מתכוונים היום כשאומרים נס?\n\nhttps://asaf-lecht.github.io/mahu-nes/?utm_source=whatsapp-status",
+      "_whatsapp_channel": "מהו נס?\n\nבמקרא נס הוא מוט או דגל, ואצל חז\"ל זה כבר דבר שקרה. אז למה מתכוונים היום כשאומרים נס?\n\nhttps://asaf-lecht.github.io/mahu-nes/?utm_source=whatsapp-channel"
+    },
+    {
+      "id": "column-5",
+      "url": "https://asaf-lecht.github.io/meta-whatsapp/",
+      "title": "מי אמר שמטא חייבת לארח מתחרים בוואטסאפ?",
+      "summary": "מטא חסמה בוואטסאפ עוזר AI של חברה אחרת, ובית הדין החזיר אותו. אבל האם ככה נוצרת תחרות?",
+      "image": "https://asaf-lecht.github.io/assets/img/meta-shelet-share.jpg",
+      "date_published": "2026-12-29T00:00:00+02:00",
+      "tags": ["שוק חופשי","רגולציה","טכנולוגיה","וואטסאפ"],
+      "_whatsapp_status": "מי אמר שמטא חייבת לארח מתחרים בוואטסאפ?\n\nמטא חסמה בוואטסאפ עוזר AI של חברה אחרת, ובית הדין החזיר אותו. אבל האם ככה נוצרת תחרות?\n\nhttps://asaf-lecht.github.io/meta-whatsapp/?utm_source=whatsapp-status",
+      "_whatsapp_channel": "מי אמר שמטא חייבת לארח מתחרים בוואטסאפ?\n\nמטא חסמה בוואטסאפ עוזר AI של חברה אחרת, ובית הדין החזיר אותו. אבל האם ככה נוצרת תחרות?\n\nhttps://asaf-lecht.github.io/meta-whatsapp/?utm_source=whatsapp-channel"
+    },
+    {
+      "id": "https://asaf-lecht.github.io/novi-god/",
+      "url": "https://asaf-lecht.github.io/novi-god/",
+      "title": "נובי גוד, ומה עם שבועות?",
+      "summary": "אומרים שנובי גוד הוא חג חילוני, שאין בו שום דבר דתי. אז למה הוא מקבל יחס של חג, יותר מחלק מהחגים שלנו?",
+      "image": "https://asaf-lecht.github.io/assets/img/moskva-1929-share.jpg",
+      "date_published": "2026-12-27T00:00:00+02:00",
+      "tags": ["חינוך ילדים","זהות יהודית","עלייה ומסורת"],
+      "_whatsapp_status": "נובי גוד, ומה עם שבועות?\n\nאומרים שנובי גוד הוא חג חילוני, שאין בו שום דבר דתי. אז למה הוא מקבל יחס של חג, יותר מחלק מהחגים שלנו?\n\nhttps://asaf-lecht.github.io/novi-god/?utm_source=whatsapp-status",
+      "_whatsapp_channel": "נובי גוד, ומה עם שבועות?\n\nאומרים שנובי גוד הוא חג חילוני, שאין בו שום דבר דתי. אז למה הוא מקבל יחס של חג, יותר מחלק מהחגים שלנו?\n\nhttps://asaf-lecht.github.io/novi-god/?utm_source=whatsapp-channel"
+    },
+    {
+      "id": "https://asaf-lecht.github.io/moshe-pag/",
+      "url": "https://asaf-lecht.github.io/moshe-pag/",
+      "title": "האם משה היה פג?",
+      "summary": "רש\"י כותב שכן. אבל לפג כזה כמעט לא היה סיכוי, והתורה לא מספרת על שום נס.",
+      "image": "https://asaf-lecht.github.io/assets/img/dore-teiva.jpg",
+      "date_published": "2026-12-27T00:00:00+02:00",
+      "tags": ["פרשת שמות","חז\"ל","רש\"י","אבן עזרא","ניסים"],
+      "_whatsapp_status": "האם משה היה פג?\n\nרש\"י כותב שכן. אבל לפג כזה כמעט לא היה סיכוי, והתורה לא מספרת על שום נס.\n\nhttps://asaf-lecht.github.io/moshe-pag/?utm_source=whatsapp-status",
+      "_whatsapp_channel": "האם משה היה פג?\n\nרש\"י כותב שכן. אבל לפג כזה כמעט לא היה סיכוי, והתורה לא מספרת על שום נס.\n\nhttps://asaf-lecht.github.io/moshe-pag/?utm_source=whatsapp-channel"
+    },
+    {
+      "id": "https://asaf-lecht.github.io/mi-amar-shekulanu/",
+      "url": "https://asaf-lecht.github.io/mi-amar-shekulanu/",
+      "title": "מי אמר שכולנו צריכים לעבור בדרך הזאת?",
+      "summary": "אב מחכה לבן שלו מחוץ למסיבה, ובטוח שזה שלב בחיים. אלה ערכים של המערב, וגם אצלנו התרגלנו אליהם. ליהדות יש ערכים משלה.",
+      "image": "https://asaf-lecht.github.io/assets/img/lange-av-uven.jpg",
+      "date_published": "2026-12-25T00:00:00+02:00",
+      "tags": ["אבהות","חינוך ילדים","יצר הרע","חז\"ל"],
+      "_whatsapp_status": "מי אמר שכולנו צריכים לעבור בדרך הזאת?\n\nאב מחכה לבן שלו מחוץ למסיבה, ובטוח שזה שלב בחיים. אלה ערכים של המערב, וגם אצלנו התרגלנו אליהם. ליהדות יש ערכים משלה.\n\nhttps://asaf-lecht.github.io/mi-amar-shekulanu/?utm_source=whatsapp-status",
+      "_whatsapp_channel": "מי אמר שכולנו צריכים לעבור בדרך הזאת?\n\nאב מחכה לבן שלו מחוץ למסיבה, ובטוח שזה שלב בחיים. אלה ערכים של המערב, וגם אצלנו התרגלנו אליהם. ליהדות יש ערכים משלה.\n\nhttps://asaf-lecht.github.io/mi-amar-shekulanu/?utm_source=whatsapp-channel"
+    }
+  ]
+}

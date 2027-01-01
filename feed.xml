@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+<title>רגע, למה?</title>
+<link>https://asaf-lecht.github.io/</link>
+<description>טורי דעה על יהדות, חינוך ואקטואליה מאת אסף לכט (Asaf Lecht)</description>
+<language>he</language>
+<atom:link href="https://asaf-lecht.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>מהו נס?</title>
+<link>https://asaf-lecht.github.io/mahu-nes/</link>
+<guid isPermaLink="false">column-6</guid>
+<pubDate>Fri, 01 Jan 2027 00:00:00 +0200</pubDate>
+<description>במקרא נס הוא מוט או דגל, ואצל חז&quot;ל זה כבר דבר שקרה. אז למה מתכוונים היום כשאומרים נס?</description>
+<category>ניסים</category>
+<category>חז&quot;ל</category>
+<category>רש&quot;י</category>
+<enclosure url="https://asaf-lecht.github.io/assets/img/narmer-nes-share.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://asaf-lecht.github.io/assets/img/narmer-nes-share.jpg" type="image/jpeg" medium="image"/>
+</item>
+<item>
+<title>מי אמר שמטא חייבת לארח מתחרים בוואטסאפ?</title>
+<link>https://asaf-lecht.github.io/meta-whatsapp/</link>
+<guid isPermaLink="false">column-5</guid>
+<pubDate>Tue, 29 Dec 2026 00:00:00 +0200</pubDate>
+<description>מטא חסמה בוואטסאפ עוזר AI של חברה אחרת, ובית הדין החזיר אותו. אבל האם ככה נוצרת תחרות?</description>
+<category>שוק חופשי</category>
+<category>רגולציה</category>
+<category>טכנולוגיה</category>
+<category>וואטסאפ</category>
+<enclosure url="https://asaf-lecht.github.io/assets/img/meta-shelet-share.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://asaf-lecht.github.io/assets/img/meta-shelet-share.jpg" type="image/jpeg" medium="image"/>
+</item>
+<item>
+<title>נובי גוד, ומה עם שבועות?</title>
+<link>https://asaf-lecht.github.io/novi-god/</link>
+<guid isPermaLink="false">https://asaf-lecht.github.io/novi-god/</guid>
+<pubDate>Sun, 27 Dec 2026 00:00:00 +0200</pubDate>
+<description>אומרים שנובי גוד הוא חג חילוני, שאין בו שום דבר דתי. אז למה הוא מקבל יחס של חג, יותר מחלק מהחגים שלנו?</description>
+<category>חינוך ילדים</category>
+<category>זהות יהודית</category>
+<category>עלייה ומסורת</category>
+<enclosure url="https://asaf-lecht.github.io/assets/img/moskva-1929-share.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://asaf-lecht.github.io/assets/img/moskva-1929-share.jpg" type="image/jpeg" medium="image"/>
+</item>
+<item>
+<title>האם משה היה פג?</title>
+<link>https://asaf-lecht.github.io/moshe-pag/</link>
+<guid isPermaLink="false">https://asaf-lecht.github.io/moshe-pag/</guid>
+<pubDate>Sun, 27 Dec 2026 00:00:00 +0200</pubDate>
+<description>רש&quot;י כותב שכן. אבל לפג כזה כמעט לא היה סיכוי, והתורה לא מספרת על שום נס.</description>
+<category>פרשת שמות</category>
+<category>חז&quot;ל</category>
+<category>רש&quot;י</category>
+<category>אבן עזרא</category>
+<category>ניסים</category>
+<enclosure url="https://asaf-lecht.github.io/assets/img/dore-teiva.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://asaf-lecht.github.io/assets/img/dore-teiva.jpg" type="image/jpeg" medium="image"/>
+</item>
+<item>
+<title>מי אמר שכולנו צריכים לעבור בדרך הזאת?</title>
+<link>https://asaf-lecht.github.io/mi-amar-shekulanu/</link>
+<guid isPermaLink="false">https://asaf-lecht.github.io/mi-amar-shekulanu/</guid>
+<pubDate>Fri, 25 Dec 2026 00:00:00 +0200</pubDate>
+<description>אב מחכה לבן שלו מחוץ למסיבה, ובטוח שזה שלב בחיים. אלה ערכים של המערב, וגם אצלנו התרגלנו אליהם. ליהדות יש ערכים משלה.</description>
+<category>אבהות</category>
+<category>חינוך ילדים</category>
+<category>יצר הרע</category>
+<category>חז&quot;ל</category>
+<enclosure url="https://asaf-lecht.github.io/assets/img/lange-av-uven.jpg" type="image/jpeg" length="0"/>
+<media:content url="https://asaf-lecht.github.io/assets/img/lange-av-uven.jpg" type="image/jpeg" medium="image"/>
+</item>
+</channel>
+</rss>
